@@ -254,16 +254,17 @@ function change(k){KEYS.slice(KEYS.indexOf(k)).forEach(x=>S[x]=null);S.done={};S
 
 /* ---------- script ---------- */
 const BR=/^(Si (el|la) (paciente|respuesta|médico|persona)[^.]{0,60}|Si está inscrito[^.]*|Paciente (SÍ |SI |NO |no )?(acepta|se apli)[^.]{0,60}|(OPCIÓN|Opción) [0-9A-Z]+:.{0,90}|Caso especial:[^.]{0,70})$/;
-function isBranch(b){const [m,l,t]=b;if(m==='?')return true;return !m&&t.length<=110&&BR.test(t)&&(/:$/.test(t)||/^(OPCIÓN|Opción)/.test(t)||/(acepta|SÍ|NO|“SÍ”|“NO”)$/.test(t))}
+const BREN=/^If the (patient|response|answer|physician|doctor) [^.]{0,40}:( Call Center:)?$/;
+function isBranch(b){const [m,l,t]=b;if(m==='?')return true;if(!m&&BREN.test(t))return true;return !m&&t.length<=110&&BR.test(t)&&(/:$/.test(t)||/^(OPCIÓN|Opción)/.test(t)||/(acepta|SÍ|NO|“SÍ”|“NO”)$/.test(t))}
 function item(b){
   const [m,l,t]=b;
   if(m==='H')return `<div class="arch">${esc(t)}</div>`;
   if(m==='Q')return `<div class="dec">${esc(t)}</div>`;
   if(m==='>')return `<div class="flow">${esc(t)}</div>`;
-  if(/^(Call Center|Operador de call center|Operador|Operador de Call Center):?$/.test(t)&&!m)return `<div class="who">${esc(t)}</div>`;
-  const speech=/“/.test(t)||/^"/.test(t)||/^Operador( de call center)?:/i.test(t);
+  if(/^(Call Center|Operador de call center|Operador|Operador de Call Center|Operator):?$/.test(t)&&!m)return `<div class="who">${esc(t)}</div>`;
+  const speech=/“/.test(t)||/^"/.test(t)||/^(Operador( de call center)?|Operator):/i.test(t);
   let inner=esc(t);
-  const om=t.match(/^(Paciente|Médico|Notificador|Paciente acepta|Observaciones|Nota)(:)/);
+  const om=t.match(/^(Paciente|Médico|Notificador|Paciente acepta|Observaciones|Nota|Patient|Physician|Reporter|Observations|Note)(:)/);
   if(om&&!speech)inner=`<b>${esc(om[1])}:</b>${esc(t.slice(om[0].length))}`;
   const body=speech?`<div class="say"><button class="cp" data-copy="${esc(t)}">Copiar</button>${inner}</div>`:`<div class="${om?'oth':''}">${inner}</div>`;
   const mk=m?(/^\d|^[a-z]\)/.test(m)?esc(m):(m==='•'||m==='●'?'•':m==='-'||m==='–'?'–':'◦')):'';
