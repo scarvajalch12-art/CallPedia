@@ -1,0 +1,7 @@
+[
+ {"id": "adium", "nombre": "ADIUM Con Voz", "descripcion": "Programa de soporte a pacientes Con Voz", "archivo": "data.json"},
+ {"id": "asofarma", "nombre": "Asofarma Te Cuida", "descripcion": "Programa Asofarma Te Cuida", "archivo": null},
+ {"id": "abox", "nombre": "Abox", "descripcion": "Cuenta Abox", "archivo": null},
+ {"id": "haleon", "nombre": "Haleon", "descripcion": "Cuenta Haleon", "archivo": null},
+ {"id": "gsk", "nombre": "GSK", "descripcion": "Cuenta GSK", "archivo": null}
+]
