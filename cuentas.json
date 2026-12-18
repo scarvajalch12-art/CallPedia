@@ -1,7 +1,7 @@
 [
  {"id": "adium", "nombre": "ADIUM Con Voz", "descripcion": "Programa de soporte a pacientes Con Voz", "archivo": "data.json"},
  {"id": "adium-ingles", "nombre": "ADIUM Con Voz – Línea inglés", "descripcion": "Scripts en inglés (Trinidad y Tobago)", "archivo": "adium-ingles.json"},
- {"id": "asofarma", "nombre": "Asofarma Te Cuida", "descripcion": "Programa Asofarma Te Cuida", "archivo": null},
+ {"id": "asofarma", "nombre": "Asofarma Te Cuida", "descripcion": "Programa Asofarma ¡Te Cuida!", "archivo": "asofarma.json"},
  {"id": "abox", "nombre": "Abox", "descripcion": "Cuenta Abox", "archivo": null},
  {"id": "haleon", "nombre": "Haleon", "descripcion": "Cuenta Haleon", "archivo": null},
  {"id": "gsk", "nombre": "GSK", "descripcion": "Cuenta GSK", "archivo": null}
